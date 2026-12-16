@@ -669,6 +669,22 @@
 	font-family: var(--font-monospace, monospace);
 }
 
+/* a setting with its control on a full-width row under the description */
+.setting-item.meetings-plus-setting-stacked {
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--size-4-2);
+}
+
+.meetings-plus-setting-stacked .setting-item-info {
+	margin-inline-end: 0;
+}
+
+.meetings-plus-setting-stacked .setting-item-description summary {
+	cursor: pointer;
+	margin-top: var(--size-4-1);
+}
+
 .meetings-plus-chevron-hidden {
 	visibility: hidden;
 }
