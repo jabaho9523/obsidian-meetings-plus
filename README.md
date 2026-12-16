@@ -177,6 +177,17 @@ If neither Daily notes nor Periodic Notes is enabled, Meetings Plus creates or r
 >
 > In Live Preview the `<!-- mp:section -->` markers around each daily-note section are hidden unless the cursor is on their line; turn off **Hide section markers in the editor** to always show them.
 
+### Where today's meetings go in the daily note
+
+With **Show meeting list in daily note** on, Meetings Plus keeps a list of today's meetings, under a `## Today's meetings` heading, in your daily note. To choose where it goes, put these two lines in your daily note template:
+
+```markdown
+<!-- meetings-plus:start -->
+<!-- meetings-plus:end -->
+```
+
+The list replaces whatever is between the two lines, wherever they are in the note. Put them at the top to have your meetings first. Without them, the list is added at the end of the note.
+
 ## Using Meetings Plus with HyperCap
 
 Meetings Plus and HyperCap share meeting notes, so one meeting has one note no matter which app made it. Set the calendar's **Folder** in Meetings Plus to HyperCap's notes folder, or to a folder up to 4 levels above it.
@@ -252,7 +263,7 @@ Global options:
 - **Show what's new after updates** — see [What's new window](#whats-new-window)
 - **Harvest** — see [Harvest tasks and questions](#harvest-tasks-and-questions)
 
-Per-calendar options live in the calendar editor and cover URL, color, folder, title pattern, tags, template, and which features (standalone notes, daily-note append) apply.
+Per-calendar options live in the calendar editor and cover URL, color, folder, title pattern, tags, template, and which features (standalone notes, daily-note append) apply. **Show meeting list in daily note** puts today's meetings between `<!-- meetings-plus:start -->` and `<!-- meetings-plus:end -->` if the daily note has those lines, otherwise at the end; see [Where today's meetings go in the daily note](#where-todays-meetings-go-in-the-daily-note).
 
 ### Filters
 

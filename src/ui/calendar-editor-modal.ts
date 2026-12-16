@@ -253,10 +253,19 @@ export class CalendarEditorModal extends Modal {
 					})
 			);
 
-		new Setting(contentEl)
+		const template = new Setting(contentEl)
 			.setName("Template")
 			.setDesc(
-				"Supports {{title}}, {{date}}, {{start:HH:mm}}, {{end:HH:mm}}, {{end_date}}, {{duration}}, {{duration_hm}}, {{location}}, {{meeting_url}}, {{conference_url}}, {{event_url}}, {{description}}, {{organizer}}, {{organizer_email}}, {{attendees}}, {{attendees_list}}, {{attendees_wikilinks}}, {{attendees_emails}}, {{attendees_table}}, {{attendee_count}}, {{my_response}}, {{required_attendees}}, {{optional_attendees}}, {{attendees_accepted}}, {{attendees_declined}}, {{attendees_tentative}}, {{attendees_pending}}, {{rooms}}, {{categories}}, {{categories_yaml}}, {{status}}, {{busy_status}}, {{privacy}}, {{priority}}, {{sequence}}, {{created}}, {{last_modified}}, {{timezone}}, {{recurrence}}, {{recurrence_rule}}, {{is_recurring}}, {{is_exception}}, {{all_day}}, {{reminder_minutes}}, {{geo}}, {{geo_url}}, {{attachments}}, {{attachments_list}}, {{calendar}}, {{uid}}, {{dedup_key}}, {{tags}}."
+				createFragment((f) => {
+					f.appendText(
+						"Placeholders such as {{title}}, {{date}}, {{start:HH:mm}} and {{attendees_wikilinks}}."
+					);
+					const details = f.createEl("details");
+					details.createEl("summary", { text: "All variables" });
+					details.createDiv({
+						text: "{{title}}, {{date}}, {{start:HH:mm}}, {{end:HH:mm}}, {{end_date}}, {{duration}}, {{duration_hm}}, {{location}}, {{meeting_url}}, {{conference_url}}, {{event_url}}, {{description}}, {{organizer}}, {{organizer_email}}, {{attendees}}, {{attendees_list}}, {{attendees_wikilinks}}, {{attendees_emails}}, {{attendees_table}}, {{attendee_count}}, {{my_response}}, {{required_attendees}}, {{optional_attendees}}, {{attendees_accepted}}, {{attendees_declined}}, {{attendees_tentative}}, {{attendees_pending}}, {{rooms}}, {{categories}}, {{categories_yaml}}, {{status}}, {{busy_status}}, {{privacy}}, {{priority}}, {{sequence}}, {{created}}, {{last_modified}}, {{timezone}}, {{recurrence}}, {{recurrence_rule}}, {{is_recurring}}, {{is_exception}}, {{all_day}}, {{reminder_minutes}}, {{geo}}, {{geo_url}}, {{attachments}}, {{attachments_list}}, {{calendar}}, {{uid}}, {{dedup_key}}, {{tags}}.",
+					});
+				})
 			)
 			.addTextArea((t: TextAreaComponent) => {
 				t.setValue(this.working.template).onChange((v) => {
@@ -266,6 +275,7 @@ export class CalendarEditorModal extends Modal {
 				t.inputEl.addClass("meetings-plus-input-wide");
 				t.inputEl.addClass("meetings-plus-input-mono");
 			});
+		template.settingEl.addClass("meetings-plus-setting-stacked");
 
 		new Setting(contentEl)
 			.addButton((b) =>
